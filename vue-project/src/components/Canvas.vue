@@ -1,18 +1,20 @@
 <template>
-  <div class="canvas">
+  <div class="canvas" @mouseup="stopPaint" @mouseleave="stopPaint">
     <div class="row" v-for="(row, rowIndex) in pixels" :key="rowIndex">
       <div
         class="pixel"
         v-for="(color, colIndex) in row"
         :key="colIndex"
         :style="{ backgroundColor: color }"
-        @click="paint(rowIndex, colIndex)"
+        @mousedown.prevent="startPaint(rowIndex, colIndex)"
+        @mouseenter="dragPaint(rowIndex, colIndex)"
       ></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+  import { ref } from 'vue'
 
   defineProps<{
     pixels: string[][]
@@ -20,8 +22,21 @@
 
   const emit = defineEmits()
 
-  const paint = (row: number, col: number) => {
+  const isPainting = ref(false)
+
+  const startPaint = (row: number, col: number) => {
+    isPainting.value = true
     emit('paint', row, col)
+  }
+
+  const dragPaint = (row: number, col: number) => {
+    if (isPainting.value) {
+      emit('paint', row, col)
+    }
+  }
+
+  const stopPaint = () => {
+    isPainting.value = false
   }
 
 </script>
