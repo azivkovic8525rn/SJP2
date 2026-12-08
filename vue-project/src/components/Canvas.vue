@@ -1,13 +1,13 @@
 <template>
   <div class="canvas" @mouseup="stopPaint" @mouseleave="stopPaint">
-    <div class="row" v-for="(row, rowIndex) in pixels" :key="rowIndex">
+    <div class="column" v-for="(column, x) in pixels" :key="x">
       <div
         class="pixel"
-        v-for="(color, colIndex) in row"
-        :key="colIndex"
+        v-for="(color, y) in column"
+        :key="y"
         :style="{ backgroundColor: color }"
-        @mousedown.prevent="startPaint(rowIndex, colIndex)"
-        @mouseenter="dragPaint(rowIndex, colIndex)"
+        @mousedown.prevent="startPaint(x, y)"
+        @mouseenter="dragPaint(x, y)"
       ></div>
     </div>
   </div>
@@ -24,14 +24,14 @@
 
   const isPainting = ref(false)
 
-  const startPaint = (row: number, col: number) => {
+  const startPaint = (x: number, y: number) => {
     isPainting.value = true
-    emit('paint', row, col)
+    emit('paint', x, y)
   }
 
-  const dragPaint = (row: number, col: number) => {
+  const dragPaint = (x: number, y: number) => {
     if (isPainting.value) {
-      emit('paint', row, col)
+      emit('paint', x, y)
     }
   }
 
@@ -45,13 +45,13 @@
 
   .canvas {
     display: flex;
-    flex-direction: column;
     border-top: solid 1px #dddddd;
     border-left: solid 1px #dddddd;
   }
 
-  .row {
+  .column {
     display: flex;
+    flex-direction: column;
   }
 
   .pixel {

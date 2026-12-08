@@ -5,6 +5,7 @@ import Register from '@/views/Register.vue'
 import Gallery from '@/views/Gallery.vue'
 import Image from '@/views/Image.vue'
 import Draw from '@/views/Draw.vue'
+import { useAuthStore } from '@/stores/AuthStore'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -37,7 +38,24 @@ const router = createRouter({
     {
       path: '/draw',
       name: 'draw',
-      component: Draw
+      component: Draw,
+      beforeEnter: () => {
+        const authStore = useAuthStore()
+        if (!authStore.isLoggedIn) {
+          return { name: 'login' }
+        }
+      }
+    },
+    {
+      path: '/draw/:id',
+      name: 'drawPicture',
+      component: Draw,
+      beforeEnter: () => {
+        const authStore = useAuthStore()
+        if (!authStore.isLoggedIn) {
+          return { name: 'login' }
+        }
+      }
     }
   ],
 })
