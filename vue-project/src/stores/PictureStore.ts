@@ -25,7 +25,7 @@ export const usePictureStore = defineStore("pictures", {
   actions: {
     async getPictures(page: number, author: string) {
       try {
-        let url = `https://pixeldraw.cituljko.pp.ua/api/pictures/?limit=10&page=${page}`;
+        let url = `/api/pictures/?limit=10&page=${page}`;
         if (author) {
           url += `&author=${author}`;
         }
@@ -48,7 +48,7 @@ export const usePictureStore = defineStore("pictures", {
 
     async getPicture(id: string) {
       try {
-        const res = await fetch(`https://pixeldraw.cituljko.pp.ua/api/pictures/${id}`);
+        const res = await fetch(`/api/pictures/${id}`);
         const data = await res.json();
 
         if (data.failed) {
@@ -67,7 +67,7 @@ export const usePictureStore = defineStore("pictures", {
       const authStore = useAuthStore();
 
       try {
-        const res = await fetch("https://pixeldraw.cituljko.pp.ua/api/pictures/", {
+        const res = await fetch("/api/pictures/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -93,7 +93,7 @@ export const usePictureStore = defineStore("pictures", {
       const authStore = useAuthStore();
 
       try {
-        const res = await fetch(`https://pixeldraw.cituljko.pp.ua/api/pictures/${id}`, {
+        const res = await fetch(`/api/pictures/${id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -122,7 +122,7 @@ export const usePictureStore = defineStore("pictures", {
       const authStore = useAuthStore();
 
       try {
-        const res = await fetch(`https://pixeldraw.cituljko.pp.ua/api/pictures/${id}`, {
+        const res = await fetch(`/api/pictures/${id}`, {
           method: "DELETE",
           headers: {
             "Authorization": `Bearer ${authStore.token}`,

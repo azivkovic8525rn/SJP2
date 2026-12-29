@@ -22,6 +22,7 @@
 
 <script setup lang="ts">
   import { ref, watch } from 'vue'
+  import { z } from 'zod'
   import Tool from '@/types/tool'
 
   const props = defineProps<{
@@ -35,6 +36,8 @@
   const colors = ['#000000', '#ffffff', '#ff0000', '#0000ff', '#00ff00']
 
   const sizeInput = ref(props.size)
+
+  const sizeSchema = z.number().int().min(1).max(24)
 
   watch(() => props.size, (newSize: number) => {
     sizeInput.value = newSize
@@ -59,10 +62,8 @@
   const applySize = () => {
     let newSize = Math.round(Number(sizeInput.value))
 
-    if (isNaN(newSize) || newSize < 1) {
-      newSize = 1
-    } else if (newSize > 24) {
-      newSize = 24
+    if (!sizeSchema.safeParse(newSize).success) {
+      newSize = newSize > 24 ? 24 : 1
     }
 
     sizeInput.value = newSize

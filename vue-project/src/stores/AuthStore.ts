@@ -17,7 +17,7 @@ export const useAuthStore = defineStore("auth", {
   actions: {
     async login(username: string, password: string) {
       try {
-        const res = await fetch("https://pixeldraw.cituljko.pp.ua/api/auth/login", {
+        const res = await fetch("/api/auth/login", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -46,7 +46,7 @@ export const useAuthStore = defineStore("auth", {
 
     async register(username: string, password: string) {
       try {
-        const res = await fetch("https://pixeldraw.cituljko.pp.ua/api/auth/register", {
+        const res = await fetch("/api/auth/register", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
