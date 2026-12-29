@@ -200,6 +200,16 @@
     socket.on('cursor:left', (userId: string) => {
       cursors.value = cursors.value.filter( item => item.user_id !== userId )
     })
+
+    socket.on('picture:deleted', () => {
+      const deletedId = loadedId.value
+      showMessage('This drawing was deleted by its author', true)
+      setTimeout(() => {
+        if (route.params.id === deletedId) {
+          router.push({ name: 'gallery' })
+        }
+      }, 2000)
+    })
   }
 
   const resetDrawing = () => {

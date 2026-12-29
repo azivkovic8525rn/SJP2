@@ -126,6 +126,7 @@ router.delete('/:pictureId', requireAuth, async (req, res, next) => {
     }
 
     await picture.destroy();
+    req.app.get('io').to(picture.picture_id).emit('picture:deleted');
 
     res.status(200).json({ failed: false });
   } catch (error) {
